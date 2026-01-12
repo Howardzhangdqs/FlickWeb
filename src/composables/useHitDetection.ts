@@ -38,10 +38,10 @@ export function useHitDetection() {
     const intersects = raycaster.intersectObjects(meshes, false)
 
     if (intersects.length > 0) {
-      const hit = intersects[0]
-      const targetId = hit.object.userData.targetId as string
+      const hit = intersects[0]!
+      const targetId = hit.object?.userData?.targetId as string | undefined
 
-      if (targetId) {
+      if (targetId && hit.distance !== undefined && hit.point) {
         const target = targets.find((t) => t.id === targetId)
         if (target) {
           const result: HitResult = {

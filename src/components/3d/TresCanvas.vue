@@ -170,9 +170,11 @@ function createEnvironment() {
 
   // 连接地面和天花板的垂直线
   for (let i = 0; i < 4; i++) {
+    const bottomPoint = edgePoints[i]!
+    const topPoint = edgePoints[i + 4]!
     const points = [
-      new THREE.Vector3(edgePoints[i][0], edgePoints[i][1], edgePoints[i][2]),
-      new THREE.Vector3(edgePoints[i + 4][0], edgePoints[i + 4][1], edgePoints[i + 4][2]),
+      new THREE.Vector3(bottomPoint[0], bottomPoint[1], bottomPoint[2]),
+      new THREE.Vector3(topPoint[0], topPoint[1], topPoint[2]),
     ]
     const geometry = new THREE.BufferGeometry().setFromPoints(points)
     const line = new THREE.Line(geometry, edgeMaterial)
@@ -329,10 +331,10 @@ function onCanvasClick(event: MouseEvent) {
   const intersects = raycaster.intersectObjects(meshes)
 
   if (intersects.length > 0) {
-    const hit = intersects[0]
-    const targetId = hit.object.userData.targetId
+    const hit = intersects[0]!
+    const targetId = hit.object?.userData?.targetId
 
-    if (targetId) {
+    if (targetId && hit.distance !== undefined) {
       const target = props.targets.find(t => t.id === targetId)
       if (target) {
         emit('hit', {
@@ -373,8 +375,10 @@ function animate() {
       continue
     }
     const mesh = referenceMeshes[i]
-    mesh.rotation.x += 0.001
-    mesh.rotation.y += 0.002
+    if (mesh) {
+      mesh.rotation.x += 0.001
+      mesh.rotation.y += 0.002
+    }
   }
 
   // 粒子旋转

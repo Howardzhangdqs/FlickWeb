@@ -13,7 +13,7 @@
               v-for="diff in difficulties"
               :key="diff.id"
               :class="['difficulty-btn', { active: selectedDifficulty === diff.id }]"
-              @click="selectedDifficulty = diff.id"
+              @click="selectedDifficulty = diff.id as 'easy' | 'medium' | 'hard'"
             >
               {{ diff.label }}
             </button>
@@ -27,7 +27,7 @@
               v-for="type in targetTypes"
               :key="type.id"
               :class="['target-btn', { active: selectedTargetType === type.id }]"
-              @click="selectedTargetType = type.id"
+              @click="selectedTargetType = type.id as TargetType"
             >
               <span class="target-icon">{{ type.icon }}</span>
               {{ type.label }}
@@ -163,7 +163,13 @@ const router = useRouter()
 const route = useRoute()
 
 const { state: gameState, accuracy, remainingTime, startGame, pauseGame, resumeGame, endGame, resetGame, registerHit, registerMiss } = useGameState()
-const { startSession, recordHit, updateSessionData, endSession, avgReactionTime } = useStats()
+const { startSession, recordHit, updateSessionData, endSession, getAvgReactionTime } = useStats()
+
+// 计算当前游戏的平均反应时间
+const avgReactionTime = computed(() => {
+  if (reactionTimes.value.length === 0) return 0
+  return Math.round(reactionTimes.value.reduce((a, b) => a + b, 0) / reactionTimes.value.length)
+})
 const { activeTargets, startSpawning, stopSpawning, removeTarget, clearTargets, updateTargets } = useTargetSpawner()
 const { start: startLoop, stop: stopLoop, onUpdate, clearCallbacks } = useGameLoop()
 

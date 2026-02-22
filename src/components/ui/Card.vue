@@ -24,28 +24,39 @@ withDefaults(defineProps<Props>(), {
 
 <style scoped>
 .flick-card {
-  background: linear-gradient(145deg, #1a1a2e 0%, #16162a 100%);
-  border-radius: 16px;
-  border: 1px solid #2a2a3a;
+  background: #000000;
+  border-radius: 0;
+  border: 1px solid #333333;
   overflow: hidden;
 }
 
 .flick-card--hoverable {
-  transition: all 0.3s ease;
+  transition: all 0.15s ease;
   cursor: pointer;
 }
 
 .flick-card--hoverable:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-  border-color: #3a3a4a;
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
+.flick-card--hoverable:hover :deep(*) {
+  color: #000000 !important;
+}
+
+.flick-card--hoverable:hover :deep(.flick-card__header),
+.flick-card--hoverable:hover :deep(.flick-card__body),
+.flick-card--hoverable:hover :deep(.flick-card__footer) {
+  color: #000000;
 }
 
 .flick-card__header {
   padding: 16px 20px;
-  border-bottom: 1px solid #2a2a3a;
-  font-weight: 600;
-  font-size: 18px;
+  border-bottom: 1px solid #333333;
+  font-weight: 700;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .flick-card__body {
@@ -54,6 +65,6 @@ withDefaults(defineProps<Props>(), {
 
 .flick-card__footer {
   padding: 16px 20px;
-  border-top: 1px solid #2a2a3a;
+  border-top: 1px solid #333333;
 }
 </style>

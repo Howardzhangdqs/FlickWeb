@@ -1,12 +1,12 @@
 <template>
   <div class="stat-card">
-    <div class="stat-card__icon" :style="{ background: iconBg }">
+    <div class="stat-card__icon">
       <span>{{ icon }}</span>
     </div>
     <div class="stat-card__content">
       <div class="stat-card__label">{{ label }}</div>
-      <div class="stat-card__value">{{ value }}</div>
-      <div v-if="trend" class="stat-card__trend" :class="trendClass">
+      <div class="stat-card__value">{{ displayValue }}</div>
+      <div v-if="trend" class="stat-card__trend">
         {{ trend }}
       </div>
     </div>
@@ -21,22 +21,15 @@ interface Props {
   label: string
   value: string | number
   trend?: string
-  color?: string
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  color: '#667eea',
-})
+const props = defineProps<Props>()
 
-const iconBg = computed(() => {
-  return `${props.color}33`
-})
-
-const trendClass = computed(() => {
-  if (!props.trend) return ''
-  return props.trend.startsWith('+')
-    ? 'stat-card__trend--up'
-    : 'stat-card__trend--down'
+const displayValue = computed(() => {
+  if (props.value === 0 || props.value === '0' || props.value === '') {
+    return '-'
+  }
+  return props.value
 })
 </script>
 
@@ -46,19 +39,22 @@ const trendClass = computed(() => {
   align-items: center;
   gap: 16px;
   padding: 20px;
-  background: linear-gradient(145deg, #1a1a2e 0%, #16162a 100%);
-  border-radius: 12px;
-  border: 1px solid #2a2a3a;
+  background: #000000;
+  border-radius: 0;
+  border: 1px solid #333333;
 }
 
 .stat-card__icon {
   width: 48px;
   height: 48px;
-  border-radius: 12px;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 24px;
+  font-size: 20px;
+  font-weight: 700;
+  background: #ffffff;
+  color: #000000;
 }
 
 .stat-card__content {
@@ -66,27 +62,22 @@ const trendClass = computed(() => {
 }
 
 .stat-card__label {
-  font-size: 14px;
-  color: #808090;
+  font-size: 12px;
+  color: #666666;
   margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .stat-card__value {
   font-size: 28px;
   font-weight: 700;
-  color: white;
+  color: #ffffff;
 }
 
 .stat-card__trend {
   font-size: 12px;
   margin-top: 4px;
-}
-
-.stat-card__trend--up {
-  color: #00ff88;
-}
-
-.stat-card__trend--down {
-  color: #ff4444;
+  color: #666666;
 }
 </style>

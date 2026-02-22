@@ -6,6 +6,13 @@
 </template>
 
 <style>
+@font-face {
+  font-family: 'FlickMono';
+  src: url('/fonts/FlickMono.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -19,14 +26,18 @@ html, body, #app {
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: #0a0a0f;
+  font-family: 'FlickMono', monospace;
+  background: #000000;
   color: white;
 }
 
 a {
-  color: #667eea;
+  color: #ffffff;
   text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
 }
 
 button {

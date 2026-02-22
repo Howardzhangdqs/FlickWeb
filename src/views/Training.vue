@@ -7,7 +7,7 @@
         <p class="menu-description">{{ getModeInfo().description }}</p>
 
         <div class="menu-section">
-          <h3>难度</h3>
+          <h3>// DIFFICULTY</h3>
           <div class="difficulty-options">
             <button
               v-for="diff in difficulties"
@@ -21,7 +21,7 @@
         </div>
 
         <div class="menu-section">
-          <h3>目标类型</h3>
+          <h3>// TARGET TYPE</h3>
           <div class="target-options">
             <button
               v-for="type in targetTypes"
@@ -36,7 +36,7 @@
         </div>
 
         <div class="menu-section">
-          <h3>时长</h3>
+          <h3>// DURATION</h3>
           <div class="duration-options">
             <button
               v-for="duration in durations"
@@ -44,14 +44,14 @@
               :class="['duration-btn', { active: selectedDuration === duration }]"
               @click="selectedDuration = duration"
             >
-              {{ duration }}秒
+              {{ duration }}S
             </button>
           </div>
         </div>
 
         <div class="menu-actions">
-          <Button variant="ghost" @click="goBack">返回</Button>
-          <Button @click="startTraining">开始训练</Button>
+          <Button variant="ghost" @click="goBack">[BACK]</Button>
+          <Button @click="startTraining">[START]</Button>
         </div>
       </div>
     </div>
@@ -62,11 +62,11 @@
       <div class="game-hud">
         <div class="hud-left">
           <div class="hud-item">
-            <span class="hud-label">得分</span>
+            <span class="hud-label">SCORE</span>
             <span class="hud-value">{{ gameState.score }}</span>
           </div>
           <div class="hud-item">
-            <span class="hud-label">准确率</span>
+            <span class="hud-label">ACC</span>
             <span class="hud-value">{{ accuracy }}%</span>
           </div>
         </div>
@@ -80,11 +80,11 @@
 
         <div class="hud-right">
           <div class="hud-item">
-            <span class="hud-label">时间</span>
+            <span class="hud-label">TIME</span>
             <span class="hud-value">{{ remainingTime }}s</span>
           </div>
           <div class="hud-item">
-            <span class="hud-label">连击</span>
+            <span class="hud-label">MAX</span>
             <span class="hud-value">{{ gameState.maxCombo }}</span>
           </div>
         </div>
@@ -101,10 +101,10 @@
       <!-- Pause Menu -->
       <div v-if="gameState.status === 'paused'" class="pause-menu">
         <div class="pause-content">
-          <h2>暂停</h2>
+          <h2>// PAUSED</h2>
           <div class="pause-actions">
-            <Button @click="resumeGameHandler">继续</Button>
-            <Button variant="danger" @click="endGame">结束</Button>
+            <Button @click="resumeGameHandler">[RESUME]</Button>
+            <Button variant="danger" @click="endGame">[END]</Button>
           </div>
         </div>
       </div>
@@ -113,35 +113,35 @@
     <!-- Results Screen -->
     <div v-if="gameState.status === 'finished'" class="results-screen">
       <div class="results-content">
-        <h1 class="results-title">训练完成!</h1>
+        <h1 class="results-title">// COMPLETE</h1>
 
         <div class="results-stats">
           <div class="result-stat">
-            <span class="result-label">最终得分</span>
+            <span class="result-label">SCORE</span>
             <span class="result-value">{{ Math.round(gameState.score) }}</span>
           </div>
           <div class="result-stat">
-            <span class="result-label">准确率</span>
+            <span class="result-label">ACCURACY</span>
             <span class="result-value">{{ accuracy }}%</span>
           </div>
           <div class="result-stat">
-            <span class="result-label">命中/错过</span>
+            <span class="result-label">HITS / MISSES</span>
             <span class="result-value">{{ gameState.hits }}/{{ gameState.misses }}</span>
           </div>
           <div class="result-stat">
-            <span class="result-label">平均反应时间</span>
+            <span class="result-label">AVG REACTION</span>
             <span class="result-value">{{ avgReactionTime }}ms</span>
           </div>
           <div class="result-stat">
-            <span class="result-label">最高连击</span>
+            <span class="result-label">MAX COMBO</span>
             <span class="result-value">{{ gameState.maxCombo }}</span>
           </div>
         </div>
 
         <div class="results-actions">
-          <Button variant="secondary" @click="goBack">返回主页</Button>
-          <Button @click="restart">再来一次</Button>
-          <Button variant="ghost" @click="viewStats">详细统计</Button>
+          <Button variant="secondary" @click="goBack">[HOME]</Button>
+          <Button @click="restart">[RETRY]</Button>
+          <Button variant="ghost" @click="viewStats">[STATS]</Button>
         </div>
       </div>
     </div>
@@ -184,24 +184,24 @@ const showCrosshair = ref(true)
 const reactionTimes = ref<number[]>([])
 
 const difficulties = [
-  { id: 'easy', label: '简单' },
-  { id: 'medium', label: '中等' },
-  { id: 'hard', label: '困难' },
+  { id: 'easy', label: 'EASY' },
+  { id: 'medium', label: 'MEDIUM' },
+  { id: 'hard', label: 'HARD' },
 ]
 
 const targetTypes = [
-  { id: 'sphere', label: '球体', icon: '🔴' },
-  { id: 'cube', label: '立方体', icon: '🟦' },
-  { id: 'crosshair', label: '靶标', icon: '🎯' },
+  { id: 'sphere', label: 'SPHERE', icon: '●' },
+  { id: 'cube', label: 'CUBE', icon: '■' },
+  { id: 'crosshair', label: 'CROSS', icon: '✛' },
 ]
 
 const durations = [30, 60, 120]
 
 function getModeInfo() {
   const info = {
-    static: { name: '静态训练', description: '目标固定不动，专注于点击精度和准星控制' },
-    moving: { name: '移动训练', description: '目标在3D空间中移动，训练追踪和预判能力' },
-    reflex: { name: '反射训练', description: '目标限时消失，训练快速反应能力' },
+    static: { name: 'STATIC MODE', description: 'Target stays still. Focus on precision and crosshair control.' },
+    moving: { name: 'MOVING MODE', description: 'Target moves in 3D space. Train tracking and prediction.' },
+    reflex: { name: 'REFLEX MODE', description: 'Target disappears quickly. Train fast reaction speed.' },
   }
   return info[mode.value]
 }
@@ -377,29 +377,30 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%);
+  background: #000000;
 }
 
 .menu-content {
   max-width: 500px;
   width: 100%;
   padding: 40px;
-  background: #1a1a2e;
-  border-radius: 20px;
-  border: 1px solid #2a2a3a;
+  background: #000000;
+  border-radius: 0;
+  border: 1px solid #333333;
 }
 
 .menu-title {
   font-size: 36px;
-  font-weight: 700;
-  color: white;
+  font-weight: 900;
+  color: #ffffff;
   margin: 0 0 8px;
   text-align: center;
+  letter-spacing: 4px;
 }
 
 .menu-description {
-  font-size: 16px;
-  color: #808090;
+  font-size: 14px;
+  color: #666666;
   text-align: center;
   margin: 0 0 32px;
 }
@@ -409,47 +410,49 @@ onUnmounted(() => {
 }
 
 .menu-section h3 {
-  font-size: 14px;
-  color: #606070;
+  font-size: 12px;
+  color: #555555;
   text-transform: uppercase;
   margin: 0 0 12px;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
 }
 
 .difficulty-options,
 .target-options,
 .duration-options {
   display: flex;
-  gap: 8px;
+  gap: 0;
 }
 
 .difficulty-btn,
 .target-btn,
 .duration-btn {
   flex: 1;
-  padding: 12px;
-  background: #0a0a0f;
-  border: 1px solid #2a2a3a;
-  border-radius: 8px;
-  color: #808090;
-  font-size: 14px;
+  padding: 14px;
+  background: #000000;
+  border: 1px solid #333333;
+  border-radius: 0;
+  color: #666666;
+  font-size: 12px;
+  font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.15s;
+  letter-spacing: 1px;
 }
 
 .difficulty-btn:hover,
 .target-btn:hover,
 .duration-btn:hover {
-  border-color: #3a3a4a;
-  color: white;
+  border-color: #666666;
+  color: #ffffff;
 }
 
 .difficulty-btn.active,
 .target-btn.active,
 .duration-btn.active {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-color: transparent;
-  color: white;
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
 }
 
 .target-btn {
@@ -460,12 +463,13 @@ onUnmounted(() => {
 }
 
 .target-icon {
-  font-size: 24px;
+  font-size: 20px;
+  font-weight: 700;
 }
 
 .menu-actions {
   display: flex;
-  gap: 12px;
+  gap: 0;
   margin-top: 32px;
 }
 
@@ -478,7 +482,7 @@ onUnmounted(() => {
   position: relative;
   width: 100%;
   height: 100vh;
-  background: #0a0a0f;
+  background: #000000;
 }
 
 .game-hud {
@@ -491,12 +495,13 @@ onUnmounted(() => {
   padding: 20px 32px;
   z-index: 100;
   pointer-events: none;
+  background: linear-gradient(to bottom, #000000 50%, transparent);
 }
 
 .hud-left,
 .hud-right {
   display: flex;
-  gap: 24px;
+  gap: 32px;
 }
 
 .hud-item {
@@ -506,16 +511,16 @@ onUnmounted(() => {
 }
 
 .hud-label {
-  font-size: 12px;
-  color: #808090;
+  font-size: 10px;
+  color: #555555;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
 }
 
 .hud-value {
   font-size: 24px;
-  font-weight: 700;
-  color: white;
+  font-weight: 900;
+  color: #ffffff;
 }
 
 .hud-center {
@@ -539,15 +544,14 @@ onUnmounted(() => {
 
 .combo-number {
   font-size: 48px;
-  font-weight: 800;
-  color: #ffd700;
-  text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  font-weight: 900;
+  color: #ffffff;
 }
 
 .combo-label {
-  font-size: 12px;
-  color: #ffd700;
-  letter-spacing: 2px;
+  font-size: 10px;
+  color: #666666;
+  letter-spacing: 4px;
 }
 
 /* Pause Menu */
@@ -557,7 +561,7 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.8);
+  background: rgba(0, 0, 0, 0.9);
   z-index: 200;
 }
 
@@ -567,8 +571,10 @@ onUnmounted(() => {
 
 .pause-content h2 {
   font-size: 36px;
-  color: white;
+  font-weight: 900;
+  color: #ffffff;
   margin: 0 0 32px;
+  letter-spacing: 4px;
 }
 
 .pause-actions {
@@ -583,7 +589,7 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%);
+  background: #000000;
   z-index: 300;
 }
 
@@ -595,35 +601,37 @@ onUnmounted(() => {
 
 .results-title {
   font-size: 36px;
-  color: white;
+  font-weight: 900;
+  color: #ffffff;
   margin: 0 0 32px;
+  letter-spacing: 4px;
 }
 
 .results-stats {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+  gap: 0;
   margin-bottom: 32px;
 }
 
 .result-stat {
   padding: 20px;
-  background: #1a1a2e;
-  border-radius: 12px;
-  border: 1px solid #2a2a3a;
+  background: #000000;
+  border: 1px solid #333333;
 }
 
 .result-label {
   display: block;
-  font-size: 12px;
-  color: #808090;
+  font-size: 10px;
+  color: #555555;
   margin-bottom: 8px;
+  letter-spacing: 2px;
 }
 
 .result-value {
   font-size: 28px;
-  font-weight: 700;
-  color: white;
+  font-weight: 900;
+  color: #ffffff;
 }
 
 .results-actions {

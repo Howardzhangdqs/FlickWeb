@@ -3,22 +3,16 @@
     <!-- Header -->
     <header class="home-header">
       <h1 class="home-title">
-        <span class="title-flick">FLICK</span>
-        <span class="title-web">WEB</span>
+        <span class="title-flick">FLICK</span><span class="title-web">WEB</span>
       </h1>
-      <p class="home-subtitle">3D 瞄准训练系统</p>
+      <p class="home-subtitle">3D AIM TRAINING SYSTEM</p>
     </header>
 
     <!-- Mode Selection -->
     <section class="mode-section">
-      <h2 class="section-title">选择训练模式</h2>
+      <h2 class="section-title">// SELECT MODE</h2>
       <div class="mode-grid">
-        <Card
-          v-for="mode in modes"
-          :key="mode.id"
-          hoverable
-          @click="selectMode(mode.id)"
-        >
+        <Card v-for="mode in modes" :key="mode.id" hoverable @click="selectMode(mode.id)">
           <template #header>
             <div class="mode-icon">{{ mode.icon }}</div>
           </template>
@@ -27,12 +21,12 @@
             <p class="mode-description">{{ mode.description }}</p>
             <div class="mode-stats">
               <span class="mode-stat">
-                <span class="stat-icon">🎯</span>
-                最高分: {{ getBestScore(mode.id) }}
+                <span class="stat-label">BEST:</span>
+                {{ formatValue(getBestScore(mode.id)) }}
               </span>
               <span class="mode-stat">
-                <span class="stat-icon">📊</span>
-                平均准确率: {{ getAvgAccuracy(mode.id) }}%
+                <span class="stat-label">AVG:</span>
+                {{ formatValue(getAvgAccuracy(mode.id)) }}%
               </span>
             </div>
           </div>
@@ -42,54 +36,31 @@
 
     <!-- Quick Stats -->
     <section class="stats-section">
-      <h2 class="section-title">训练统计</h2>
+      <h2 class="section-title">// STATISTICS</h2>
       <div class="stats-grid">
-        <StatCard
-          icon="🎮"
-          label="总训练次数"
-          :value="totalSessions"
-        />
-        <StatCard
-          icon="🏆"
-          label="最高得分"
-          :value="getBestScore()"
-          color="#ffd700"
-        />
-        <StatCard
-          icon="🎯"
-          label="平均准确率"
-          :value="`${getAvgAccuracy()}%`"
-          color="#00ff88"
-        />
-        <StatCard
-          icon="⚡"
-          label="平均反应时间"
-          :value="`${getAvgReactionTime()}ms`"
-          color="#ff6b6b"
-        />
+        <StatCard icon="01" label="Total Sessions" :value="totalSessions" />
+        <StatCard icon="02" label="Best Score" :value="formatValue(getBestScore())" />
+        <StatCard icon="03" label="Avg Accuracy" :value="`${formatValue(getAvgAccuracy())}%`" />
+        <StatCard icon="04" label="Avg Reaction" :value="`${formatValue(getAvgReactionTime())}ms`" />
       </div>
     </section>
 
     <!-- History -->
     <section v-if="sessions.length > 0" class="history-section">
       <div class="history-header">
-        <h2 class="section-title">历史记录</h2>
-        <Button variant="ghost" @click="clearHistory">清除</Button>
+        <h2 class="section-title">// HISTORY</h2>
+        <Button variant="ghost" @click="clearHistory">[CLEAR]</Button>
       </div>
       <div class="history-list">
-        <div
-          v-for="session in sessions.slice(0, 5)"
-          :key="session.id"
-          class="history-item"
-        >
+        <div v-for="session in sessions.slice(0, 5)" :key="session.id" class="history-item">
           <div class="history-info">
             <span class="history-mode">{{ getModeName(session.mode) }}</span>
             <span class="history-date">{{ formatDate(session.date) }}</span>
           </div>
           <div class="history-stats">
-            <span class="history-score">{{ session.score }}</span>
-            <span class="history-accuracy">{{ Math.round(session.accuracy) }}%</span>
-            <span class="history-reaction">{{ Math.round(session.avgReactionTime) }}ms</span>
+            <span class="history-score">{{ formatValue(Math.round(session.score)) }}</span>
+            <span class="history-accuracy">{{ formatValue(Math.round(session.accuracy)) }}%</span>
+            <span class="history-reaction">{{ formatValue(Math.round(session.avgReactionTime)) }}ms</span>
           </div>
         </div>
       </div>
@@ -119,21 +90,21 @@ const {
 const modes = [
   {
     id: 'static' as GameMode,
-    name: '静态训练',
-    description: '目标固定不动，专注于点击精度',
-    icon: '🎯',
+    name: 'STATIC',
+    description: 'Target stays still. Focus on precision.',
+    icon: '■',
   },
   {
     id: 'moving' as GameMode,
-    name: '移动训练',
-    description: '目标在3D空间中移动，训练追踪能力',
-    icon: '🔄',
+    name: 'MOVING',
+    description: 'Target moves in 3D space. Train tracking.',
+    icon: '▲',
   },
   {
     id: 'reflex' as GameMode,
-    name: '反射训练',
-    description: '目标限时消失，训练反应速度',
-    icon: '⚡',
+    name: 'REFLEX',
+    description: 'Target disappears quickly. Train reaction.',
+    icon: '◆',
   },
 ]
 
@@ -145,6 +116,11 @@ function getModeName(mode: GameMode): string {
   return modes.find((m) => m.id === mode)?.name || mode
 }
 
+function formatValue(value: number | string): string {
+  if (value === 0 || value === '0') return '-'
+  return String(value)
+}
+
 function formatDate(date: Date): string {
   const now = new Date()
   const diff = now.getTime() - date.getTime()
@@ -152,10 +128,10 @@ function formatDate(date: Date): string {
   const hours = Math.floor(diff / 3600000)
   const days = Math.floor(diff / 86400000)
 
-  if (minutes < 1) return '刚刚'
-  if (minutes < 60) return `${minutes}分钟前`
-  if (hours < 24) return `${hours}小时前`
-  if (days < 7) return `${days}天前`
+  if (minutes < 1) return 'JUST NOW'
+  if (minutes < 60) return `${minutes}MIN AGO`
+  if (hours < 24) return `${hours}H AGO`
+  if (days < 7) return `${days}D AGO`
   return date.toLocaleDateString()
 }
 </script>
@@ -164,43 +140,47 @@ function formatDate(date: Date): string {
 .home-view {
   min-height: 100vh;
   padding: 40px 20px;
-  background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%);
+  background: #000000;
 }
 
 .home-header {
   text-align: center;
-  margin-bottom: 48px;
+  margin-bottom: 64px;
 }
 
 .home-title {
-  font-size: 64px;
-  font-weight: 800;
+  font-size: 80px;
+  font-weight: 900;
   margin: 0;
-  letter-spacing: -2px;
+  letter-spacing: -4px;
+  line-height: 1;
+  text-shadow: 5px 5px 0 #303030;
 }
 
 .title-flick {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #ffffff;
+  text-shadow: 5px 5px 0 #4e4e4e;
 }
 
 .title-web {
-  color: #808090;
+  color: #adadad;
+  margin-left: 15px;
 }
 
 .home-subtitle {
-  font-size: 20px;
-  color: #606070;
-  margin-top: 8px;
+  font-size: 14px;
+  color: #666666;
+  margin-top: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
 }
 
 .section-title {
-  font-size: 28px;
+  font-size: 18px;
   font-weight: 700;
-  color: white;
+  color: #ffffff;
   margin-bottom: 24px;
+  letter-spacing: 2px;
 }
 
 .mode-section {
@@ -211,11 +191,12 @@ function formatDate(date: Date): string {
 .mode-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
+  gap: 0;
 }
 
 .mode-icon {
-  font-size: 48px;
+  font-size: 32px;
+  font-weight: 700;
 }
 
 .mode-content {
@@ -223,32 +204,37 @@ function formatDate(date: Date): string {
 }
 
 .mode-name {
-  font-size: 20px;
-  font-weight: 600;
-  color: white;
+  font-size: 24px;
+  font-weight: 900;
+  color: #ffffff;
   margin: 0 0 8px;
+  letter-spacing: 2px;
 }
 
 .mode-description {
-  font-size: 14px;
-  color: #808090;
-  margin: 0 0 16px;
+  font-size: 13px;
+  color: #666666;
+  margin: 0 0 20px;
   line-height: 1.5;
 }
 
 .mode-stats {
   display: flex;
   justify-content: center;
-  gap: 16px;
+  gap: 24px;
   flex-wrap: wrap;
 }
 
 .mode-stat {
   font-size: 12px;
-  color: #606070;
+  color: #888888;
   display: flex;
   align-items: center;
   gap: 4px;
+}
+
+.stat-label {
+  color: #555555;
 }
 
 .stats-section {
@@ -259,7 +245,7 @@ function formatDate(date: Date): string {
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px;
+  gap: 0;
 }
 
 .history-section {
@@ -275,9 +261,9 @@ function formatDate(date: Date): string {
 }
 
 .history-list {
-  background: #1a1a2e;
-  border-radius: 12px;
-  border: 1px solid #2a2a3a;
+  background: #000000;
+  border-radius: 0;
+  border: 1px solid #333333;
   overflow: hidden;
 }
 
@@ -286,7 +272,7 @@ function formatDate(date: Date): string {
   justify-content: space-between;
   align-items: center;
   padding: 16px 20px;
-  border-bottom: 1px solid #2a2a3a;
+  border-bottom: 1px solid #222222;
 }
 
 .history-item:last-child {
@@ -300,30 +286,32 @@ function formatDate(date: Date): string {
 }
 
 .history-mode {
-  font-weight: 600;
-  color: white;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 14px;
+  letter-spacing: 1px;
 }
 
 .history-date {
-  font-size: 12px;
-  color: #606070;
+  font-size: 11px;
+  color: #555555;
 }
 
 .history-stats {
   display: flex;
-  gap: 20px;
+  gap: 24px;
 }
 
 .history-score {
   font-weight: 700;
-  color: #667eea;
+  color: #ffffff;
 }
 
 .history-accuracy {
-  color: #00ff88;
+  color: #888888;
 }
 
 .history-reaction {
-  color: #ff6b6b;
+  color: #666666;
 }
 </style>

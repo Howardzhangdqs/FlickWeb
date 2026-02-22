@@ -1,31 +1,31 @@
 <template>
   <div class="statistics-view">
     <header class="stats-header">
-      <Button variant="ghost" @click="goBack">← 返回</Button>
-      <h1>训练统计</h1>
+      <Button variant="ghost" @click="goBack">&lt; HOME</Button>
+      <h1>// STATISTICS</h1>
     </header>
 
     <div v-if="sessions.length === 0" class="empty-state">
-      <div class="empty-icon">📊</div>
-      <p>暂无训练记录</p>
-      <Button @click="goBack">开始训练</Button>
+      <div class="empty-icon">---</div>
+      <p>NO DATA</p>
+      <Button @click="goBack">[START]</Button>
     </div>
 
     <div v-else class="stats-content">
       <!-- Overall Stats -->
       <section class="overall-section">
-        <h2>整体统计</h2>
+        <h2>// OVERVIEW</h2>
         <div class="overall-grid">
-          <StatCard icon="🎮" label="总训练次数" :value="totalSessions" />
-          <StatCard icon="🏆" label="最高得分" :value="getBestScore()" color="#ffd700" />
-          <StatCard icon="🎯" label="平均准确率" :value="`${getAvgAccuracy()}%`" color="#00ff88" />
-          <StatCard icon="⚡" label="平均反应时间" :value="`${getAvgReactionTime()}ms`" color="#ff6b6b" />
+          <StatCard icon="01" label="Total Sessions" :value="totalSessions" />
+          <StatCard icon="02" label="Best Score" :value="getBestScore()" />
+          <StatCard icon="03" label="Avg Accuracy" :value="`${getAvgAccuracy()}%`" />
+          <StatCard icon="04" label="Avg Reaction" :value="`${getAvgReactionTime()}ms`" />
         </div>
       </section>
 
       <!-- Mode Comparison -->
       <section class="comparison-section">
-        <h2>模式对比</h2>
+        <h2>// MODE COMPARISON</h2>
         <div class="mode-cards">
           <div
             v-for="m in modes"
@@ -37,14 +37,14 @@
             <div class="mode-stat-icon">{{ m.icon }}</div>
             <div class="mode-stat-name">{{ m.name }}</div>
             <div class="mode-stat-value">{{ getBestScore(m.id) }}</div>
-            <div class="mode-stat-sub">{{ getSessionsByMode(m.id).length }} 场</div>
+            <div class="mode-stat-sub">{{ getSessionsByMode(m.id).length }} SESSIONS</div>
           </div>
         </div>
       </section>
 
       <!-- Reaction Time Chart -->
       <section class="chart-section">
-        <h2>反应时间分布</h2>
+        <h2>// REACTION TIME DISTRIBUTION</h2>
         <div class="chart-container">
           <canvas ref="reactionChartRef"></canvas>
         </div>
@@ -53,8 +53,8 @@
       <!-- Recent Sessions -->
       <section class="sessions-section">
         <div class="sessions-header">
-          <h2>最近记录</h2>
-          <Button variant="danger" size="small" @click="confirmClear = true">清除历史</Button>
+          <h2>// RECENT</h2>
+          <Button variant="danger" @click="confirmClear = true">[CLEAR]</Button>
         </div>
         <div class="sessions-list">
           <div
@@ -68,15 +68,15 @@
             </div>
             <div class="session-stats">
               <div class="session-stat">
-                <span class="session-stat-label">得分</span>
+                <span class="session-stat-label">SCORE</span>
                 <span class="session-stat-value">{{ Math.round(session.score) }}</span>
               </div>
               <div class="session-stat">
-                <span class="session-stat-label">准确率</span>
+                <span class="session-stat-label">ACC</span>
                 <span class="session-stat-value">{{ Math.round(session.accuracy) }}%</span>
               </div>
               <div class="session-stat">
-                <span class="session-stat-label">反应</span>
+                <span class="session-stat-label">RT</span>
                 <span class="session-stat-value">{{ Math.round(session.avgReactionTime) }}ms</span>
               </div>
             </div>
@@ -88,11 +88,11 @@
     <!-- Clear Confirmation Modal -->
     <div v-if="confirmClear" class="modal-overlay" @click="confirmClear = false">
       <div class="modal-content" @click.stop>
-        <h3>确认清除</h3>
-        <p>确定要清除所有历史记录吗？此操作不可撤销。</p>
+        <h3>// CONFIRM</h3>
+        <p>Clear all history? This cannot be undone.</p>
         <div class="modal-actions">
-          <Button variant="ghost" @click="confirmClear = false">取消</Button>
-          <Button variant="danger" @click="clearHistory">确认清除</Button>
+          <Button variant="ghost" @click="confirmClear = false">[CANCEL]</Button>
+          <Button variant="danger" @click="clearHistory">[CONFIRM]</Button>
         </div>
       </div>
     </div>
@@ -123,9 +123,9 @@ const confirmClear = ref(false)
 const reactionChartRef = ref<HTMLCanvasElement>()
 
 const modes = [
-  { id: 'static' as GameMode, name: '静态训练', icon: '🎯' },
-  { id: 'moving' as GameMode, name: '移动训练', icon: '🔄' },
-  { id: 'reflex' as GameMode, name: '反射训练', icon: '⚡' },
+  { id: 'static' as GameMode, name: 'STATIC', icon: '■' },
+  { id: 'moving' as GameMode, name: 'MOVING', icon: '▲' },
+  { id: 'reflex' as GameMode, name: 'REFLEX', icon: '◆' },
 ]
 
 const displaySessions = computed(() => {
@@ -146,10 +146,10 @@ function formatDate(date: Date): string {
   const hours = Math.floor(diff / 3600000)
   const days = Math.floor(diff / 86400000)
 
-  if (minutes < 1) return '刚刚'
-  if (minutes < 60) return `${minutes}分钟前`
-  if (hours < 24) return `${hours}小时前`
-  if (days < 7) return `${days}天前`
+  if (minutes < 1) return 'JUST NOW'
+  if (minutes < 60) return `${minutes}MIN AGO`
+  if (hours < 24) return `${hours}H AGO`
+  if (days < 7) return `${days}D AGO`
   return date.toLocaleDateString()
 }
 
@@ -187,10 +187,10 @@ function renderChart() {
     .sort((a, b) => a - b)
 
   if (reactionTimes.length === 0) {
-    ctx.fillStyle = '#808090'
-    ctx.font = '14px sans-serif'
+    ctx.fillStyle = '#444444'
+    ctx.font = '14px monospace'
     ctx.textAlign = 'center'
-    ctx.fillText('暂无数据', width / 2, height / 2)
+    ctx.fillText('NO DATA', width / 2, height / 2)
     return
   }
 
@@ -198,7 +198,7 @@ function renderChart() {
   const min = Math.min(...reactionTimes)
   const max = Math.max(...reactionTimes)
   const binCount = 10
-  const binSize = (max - min) / binCount
+  const binSize = (max - min) / binCount || 1
   const bins = Array(binCount).fill(0)
 
   reactionTimes.forEach(time => {
@@ -217,28 +217,22 @@ function renderChart() {
     const x = 20 + i * barWidth
     const y = height - 20 - barHeight
 
-    // Bar
-    const gradient = ctx.createLinearGradient(x, y, x, height - 20)
-    gradient.addColorStop(0, '#667eea')
-    gradient.addColorStop(1, '#764ba2')
-
-    ctx.fillStyle = gradient
-    ctx.beginPath()
-    ctx.roundRect(x + 2, y, barWidth - 4, barHeight, 4)
-    ctx.fill()
+    // Bar - solid white
+    ctx.fillStyle = '#ffffff'
+    ctx.fillRect(x + 2, y, barWidth - 4, barHeight)
 
     // Count label
     if (count > 0) {
-      ctx.fillStyle = '#ffffff'
-      ctx.font = '12px sans-serif'
+      ctx.fillStyle = '#888888'
+      ctx.font = '10px monospace'
       ctx.textAlign = 'center'
       ctx.fillText(count.toString(), x + barWidth / 2, y - 5)
     }
   })
 
   // Axis labels
-  ctx.fillStyle = '#606070'
-  ctx.font = '12px sans-serif'
+  ctx.fillStyle = '#444444'
+  ctx.font = '10px monospace'
   ctx.textAlign = 'left'
   ctx.fillText(`${Math.round(min)}ms`, 20, height - 5)
   ctx.textAlign = 'right'
@@ -259,7 +253,7 @@ watch(displaySessions, () => {
 .statistics-view {
   min-height: 100vh;
   padding: 20px;
-  background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%);
+  background: #000000;
 }
 
 .stats-header {
@@ -271,9 +265,11 @@ watch(displaySessions, () => {
 }
 
 .stats-header h1 {
-  font-size: 28px;
-  color: white;
+  font-size: 24px;
+  font-weight: 900;
+  color: #ffffff;
   margin: 0;
+  letter-spacing: 2px;
 }
 
 .empty-state {
@@ -282,11 +278,12 @@ watch(displaySessions, () => {
   align-items: center;
   justify-content: center;
   min-height: 60vh;
-  color: #606070;
+  color: #444444;
 }
 
 .empty-icon {
-  font-size: 64px;
+  font-size: 48px;
+  font-weight: 900;
   margin-bottom: 16px;
 }
 
@@ -300,69 +297,78 @@ section {
 }
 
 section h2 {
-  font-size: 20px;
-  color: white;
+  font-size: 16px;
+  color: #ffffff;
   margin: 0 0 16px;
+  letter-spacing: 2px;
 }
 
 .overall-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px;
+  gap: 0;
 }
 
 .mode-cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: 0;
 }
 
 .mode-stat-card {
   padding: 20px;
-  background: #1a1a2e;
-  border-radius: 12px;
-  border: 2px solid #2a2a3a;
+  background: #000000;
+  border-radius: 0;
+  border: 1px solid #333333;
   text-align: center;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.15s;
 }
 
 .mode-stat-card:hover {
-  border-color: #3a3a4a;
+  border-color: #666666;
 }
 
 .mode-stat-card.active {
-  border-color: #667eea;
-  background: #202035;
+  border-color: #ffffff;
+  background: #ffffff;
+}
+
+.mode-stat-card.active .mode-stat-name,
+.mode-stat-card.active .mode-stat-value,
+.mode-stat-card.active .mode-stat-sub {
+  color: #000000;
 }
 
 .mode-stat-icon {
-  font-size: 32px;
+  font-size: 24px;
+  font-weight: 700;
   margin-bottom: 8px;
 }
 
 .mode-stat-name {
-  font-size: 14px;
-  color: #808090;
+  font-size: 12px;
+  color: #666666;
   margin-bottom: 8px;
+  letter-spacing: 1px;
 }
 
 .mode-stat-value {
   font-size: 28px;
-  font-weight: 700;
-  color: white;
+  font-weight: 900;
+  color: #ffffff;
   margin-bottom: 4px;
 }
 
 .mode-stat-sub {
-  font-size: 12px;
-  color: #606070;
+  font-size: 10px;
+  color: #444444;
 }
 
 .chart-container {
-  background: #1a1a2e;
-  border-radius: 12px;
-  border: 1px solid #2a2a3a;
+  background: #000000;
+  border-radius: 0;
+  border: 1px solid #333333;
   padding: 20px;
   height: 240px;
 }
@@ -379,10 +385,14 @@ section h2 {
   margin-bottom: 16px;
 }
 
+.sessions-header h2 {
+  margin: 0;
+}
+
 .sessions-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0;
 }
 
 .session-card {
@@ -390,9 +400,14 @@ section h2 {
   justify-content: space-between;
   align-items: center;
   padding: 20px;
-  background: #1a1a2e;
-  border-radius: 12px;
-  border: 1px solid #2a2a3a;
+  background: #000000;
+  border-radius: 0;
+  border: 1px solid #333333;
+  border-top: none;
+}
+
+.session-card:first-child {
+  border-top: 1px solid #333333;
 }
 
 .session-info {
@@ -402,18 +417,20 @@ section h2 {
 }
 
 .session-mode {
-  font-weight: 600;
-  color: white;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 14px;
+  letter-spacing: 1px;
 }
 
 .session-date {
-  font-size: 12px;
-  color: #606070;
+  font-size: 11px;
+  color: #444444;
 }
 
 .session-stats {
   display: flex;
-  gap: 24px;
+  gap: 32px;
 }
 
 .session-stat {
@@ -423,15 +440,16 @@ section h2 {
 }
 
 .session-stat-label {
-  font-size: 12px;
-  color: #606070;
+  font-size: 10px;
+  color: #444444;
   margin-bottom: 4px;
+  letter-spacing: 1px;
 }
 
 .session-stat-value {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 700;
-  color: white;
+  color: #ffffff;
 }
 
 /* Modal */
@@ -441,27 +459,29 @@ section h2 {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.8);
+  background: rgba(0, 0, 0, 0.95);
   z-index: 1000;
 }
 
 .modal-content {
   padding: 32px;
-  background: #1a1a2e;
-  border-radius: 16px;
-  border: 1px solid #2a2a3a;
+  background: #000000;
+  border-radius: 0;
+  border: 1px solid #333333;
   max-width: 400px;
   text-align: center;
 }
 
 .modal-content h3 {
-  font-size: 20px;
-  color: white;
+  font-size: 18px;
+  font-weight: 900;
+  color: #ffffff;
   margin: 0 0 12px;
+  letter-spacing: 2px;
 }
 
 .modal-content p {
-  color: #808090;
+  color: #666666;
   margin: 0 0 24px;
 }
 

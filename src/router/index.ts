@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import Home from '@/views/Home.vue'
 import Training from '@/views/Training.vue'
 import Statistics from '@/views/Statistics.vue'
+import { triggerScreenTransition } from '@/composables/useTransitionFx'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -26,6 +27,12 @@ const router = createRouter({
       redirect: '/',
     },
   ],
+})
+
+router.afterEach((to, from) => {
+  if (from.name && to.fullPath !== from.fullPath) {
+    triggerScreenTransition('route')
+  }
 })
 
 export default router

@@ -1,11 +1,14 @@
-import type { GameMode } from './game'
-import type { HitResult } from './target'
+import type { GameMode, HitZone, HitZoneCounts } from './game'
 
 export interface TargetHit {
   targetId: string
   hit: boolean
   reactionTime?: number
   accuracy?: number
+  zone?: HitZone
+  damage?: number
+  isKill?: boolean
+  blockedByCover?: boolean
   position: { x: number; y: number }
   timestamp: number
 }
@@ -26,6 +29,10 @@ export interface SessionStats {
   totalClicks: number
   hits: number
   misses: number
+  kills: number
+  totalDamage: number
+  headshotRate: number
+  zoneHits: HitZoneCounts
   avgReactionTime: number
   minReactionTime: number
   maxReactionTime: number

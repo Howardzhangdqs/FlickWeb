@@ -14,9 +14,9 @@ dist-ssr
 coverage
 *.local
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
+# Editor & agent directories
+.vscode/
+.claude/
 .idea
 *.suo
 *.ntvs*
